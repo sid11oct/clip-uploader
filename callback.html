@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connected - Clip Drop Uploader</title><link rel="stylesheet" href="style.css"></head><body>
+<h1 id="h">Almost done</h1>
+<p id="msg">Copy this code and paste it into the uploader window on your PC.</p>
+<div id="code"></div><button id="b">Copy code</button>
+<script>
+const q=new URLSearchParams(location.search), code=q.get("code"), err=q.get("error_description")||q.get("error");
+const box=document.getElementById("code");
+if(code){box.textContent=code}else{document.getElementById("h").textContent="Sign-in didn't finish";document.getElementById("msg").textContent=err||"No code came back. Run the sign-in again.";box.remove();document.getElementById("b").remove()}
+document.getElementById("b")?.addEventListener("click",()=>{navigator.clipboard.writeText(code);document.getElementById("b").textContent="Copied"});
+</script>
+</body></html>
